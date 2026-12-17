@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambedo</title>
+<meta name="claude:search" content="Swedish one-page website for Ambedo, a mixed reality arena in Helsingborg, Sweden, building interactive VR worlds. High-energy game-title style with huge uppercase headlines, hard cuts between sections, full-width patch note boxes for the world in development, a section on the idea, an event ticket mock-up, a dark medieval village, and a sunlit castle at the end, all under film grain.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FF4F1F'/%3E%3Cpath transform='translate(14 80) scale(.0445)' fill='%23161616' d='M46%200H498L580%20-286H1038L1124%200H1582L1081%20-1490H529ZM666%20-588C718%20-770%20760%20-964%20801%20-1159C846%20-964%20894%20-770%20948%20-588Z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#161616;--ember:#FF4F1F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.lbl{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.lbl::before{content:"";width:8px;height:8px;background:currentColor}
+.lbl.plain::before{content:none}
+.pad{padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.wm{display:block;height:auto;fill:#fff}
+section,footer{position:relative}
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;background:url(grain.png) repeat;background-size:128px 128px;opacity:.23}
+
+header{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;height:76px}
+header .wm{width:120px}
+
+/* hero */
+.hero{z-index:1;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero .bgi{position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.3),rgba(10,10,10,.7)),url(bg.jpg) center/cover}
+.hero h1{position:relative;font-size:clamp(48px,9vw,150px)}
+
+
+/* now */
+.now{z-index:1;background:var(--bg);padding-top:clamp(100px,12vw,160px);padding-bottom:clamp(120px,14vw,200px)}
+.now h2,.idea h2{font-size:clamp(44px,7.5vw,130px);display:inline-block;background:var(--ember);color:#fff;padding:.14em .2em .1em}
+.idea h2{padding-top:.28em;padding-bottom:.12em}
+footer .stage{display:grid;place-items:center}
+.ticket{width:min(820px,100%);aspect-ratio:2/1;background:#F2EFE9;color:#161616;border-radius:18px;display:flex;overflow:hidden}
+.ticket .meta{display:block;font-size:clamp(10px,1.6vw,13px);font-weight:500;text-transform:uppercase;letter-spacing:.1em;opacity:.65}
+.ticket b{display:block;white-space:nowrap;font-weight:900;font-size:clamp(18px,3.6vw,30px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.tl{flex:1;padding:clamp(18px,5vw,36px);display:flex;flex-direction:column;justify-content:space-between}
+.twm{width:72%;fill:var(--ember)}
+.trow{display:flex;gap:clamp(14px,4vw,36px)}
+.tr{width:28%;border-left:2px dashed #c9c5be;background:var(--ember);padding:clamp(16px,4vw,30px) clamp(14px,3.4vw,24px);display:flex;flex-direction:column;justify-content:space-between}
+.tmono{width:52%;fill:#161616}
+.idea{z-index:1;background:var(--bg);padding-bottom:clamp(120px,14vw,200px)}
+.vs{margin-top:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px}
+.vs div{padding:clamp(16px,2.2vw,28px) clamp(18px,2.6vw,36px);font-size:clamp(17px,2.2vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;display:flex;align-items:center}
+.vs .old{background:#0d0d0d;color:#6b6863}
+.vs .new{background:var(--ember);color:#161616}
+.vs .h{font-size:15px;font-weight:900;letter-spacing:.1em;text-decoration:none;padding-top:14px;padding-bottom:14px}
+.vs .h.old{color:#6b6863}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.vs div{font-size:15px;padding:14px;hyphens:auto;overflow-wrap:break-word}.vs .h{font-size:13px}}
+.now .frame{margin-top:clamp(20px,4vw,48px);overflow:hidden}
+.now .big{aspect-ratio:16/9;background:url(pub.jpg) center/cover}
+.now .meta{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#bdb9b2}
+
+.patch{margin-top:clamp(20px,4vw,48px);background:#0d0d0d;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);padding:clamp(28px,4vw,56px);align-items:center}
+.patch .v{min-width:1.4em;font-size:clamp(80px,12vw,200px);font-weight:900;letter-spacing:-.05em;line-height:.8;color:var(--ember)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+.ptop .tag{background:var(--ember);color:#0d0d0d;font-weight:900;padding:5px 10px}
+.patch .date{align-self:center;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#9a968f}
+.patch ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:clamp(17px,1.5vw,20px)}
+.patch li{display:flex;align-items:baseline;gap:14px}
+.patch li::before{content:"";flex:none;width:8px;height:8px;background:var(--ember);translate:0 -2px}
+.patch.wip{background:transparent;outline:2px dashed var(--ember);outline-offset:-2px}
+.patch.wip .v{color:transparent;-webkit-text-stroke:max(2px,.012em) var(--ember)}
+.patch.wip ul{color:#bdb9b2}
+.patch.wip li::before{background:transparent;outline:1.5px solid var(--ember);outline-offset:-1.5px}
+.patch.wip .date{color:var(--ember);display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ember)}
+@media(max-width:700px){.patch{grid-template-columns:1fr}.patch .date{align-self:start}}
+footer.pad{z-index:0;min-height:100svh;display:grid;place-items:center;padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px);background:linear-gradient(rgba(10,10,10,.15),rgba(10,10,10,.45)),url(castle.jpg) center/cover}
+footer .stage{width:100%}
+
+@media(max-width:700px){footer.pad{background-position:72% center}}
+
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="pad">
+  <svg class="wm" viewBox="46 -1510 9366 1530" role="img" aria-label="AMBEDO"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588ZM1764.96 0H2172.96V-576C2172.96 -686 2162.96 -933 2158.96 -1145C2207.96 -926 2268.96 -693 2304.96 -576L2480.96 0H2816.96L2989.96 -576C3026.96 -697 3089.96 -943 3137.96 -1170C3133.96 -953 3122.96 -690 3122.96 -576V0H3530.96V-1490H2891.96L2759.96 -1024C2728.96 -915 2683.96 -686 2648.96 -491C2614.96 -686 2567.96 -915 2536.96 -1024L2402.96 -1490H1764.96ZM3763.92 0H4465.92C4788.92 0 4987.92 -177 4987.92 -422C4987.92 -632 4833.92 -769 4641.92 -776V-792C4814.92 -825 4929.92 -953 4929.92 -1118C4929.92 -1344 4749.92 -1490 4409.92 -1490H3763.92ZM4167.92 -322V-638H4363.92C4485.92 -638 4561.92 -579 4561.92 -474C4561.92 -375 4492.92 -322 4357.92 -322ZM4167.92 -888V-1172H4339.92C4439.92 -1172 4513.92 -1121 4513.92 -1030C4513.92 -938 4439.92 -888 4333.92 -888ZM5172.88 0H6242.88V-326H5576.88V-594H6190.88V-912H5576.88V-1164H6246.88V-1490H5172.88ZM7042.84 0C7495.84 0 7782.84 -279 7782.84 -744C7782.84 -1210 7495.84 -1490 7036.84 -1490H6468.84V0ZM6872.84 -344V-1146H7014.84C7248.84 -1146 7376.84 -1056 7376.84 -744C7376.84 -433 7248.84 -344 7026.84 -344ZM8687.8 20C9092.8 20 9411.8 -247 9411.8 -744C9411.8 -1242 9092.8 -1510 8687.8 -1510C8280.8 -1510 7963.8 -1242 7963.8 -744C7963.8 -250 8280.8 20 8687.8 20ZM8687.8 -332C8487.8 -332 8379.8 -477 8379.8 -744C8379.8 -1012 8487.8 -1158 8687.8 -1158C8888.8 -1158 8995.8 -1012 8995.8 -744C8995.8 -477 8888.8 -332 8687.8 -332Z"/></svg>
+  <span class="lbl plain">Helsingborg</span>
+</header>
+<main>
+  <section class="hero pad">
+    <div class="bgi" aria-hidden="true"></div>
+    <h1>Upplev Ambedo</h1>
+  </section>
+
+
+  <section class="now pad">
+    <h2>Pub</h2>
+    <div class="frame"><div class="big" role="img" aria-label="Fyra vyer inifrån puben: bardisken, hyllor med flaskor, en öppen spis och bartendern"></div></div>
+    <div class="patch wip">
+      <b class="v">0.2</b>
+      <div class="pbody">
+        <ul>
+          <li>Exakta mått som matchar det riktiga rummet.</li>
+          <li>Precisa handrörelser och grepp.</li>
+          <li>Ljudeffekter på interaktiva föremål.</li>
+        </ul>
+      </div>
+      <span class="date"><i class="dot"></i>Pågår</span>
+    </div>
+    <div class="patch">
+      <b class="v">0.1</b>
+      <div class="pbody">
+        <ul>
+          <li>Första världen skapad.</li>
+          <li>Handkontrollerna bytta mot handrörelser.</li>
+          <li>Manuell kalibrering: lägg headsetet på en fast plats i rummet innan start.</li>
+        </ul>
+      </div>
+      <span class="date">December 2026</span>
+    </div>
+  </section>
+
+  <section class="idea pad">
+    <h2>Idén</h2>
+    <div class="vs" role="table" aria-label="Vanlig VR jämfört med Ambedo">
+      <div class="h old" role="columnheader">Vanlig VR</div>
+      <div class="h new" role="columnheader">Ambedo</div>
+      <div class="old">Handkontroller</div><div class="new">Dina egna händer</div>
+      <div class="old">Inget att interagera med</div><div class="new">Riktiga väggar och föremål</div>
+      <div class="old">Stå still på en plats</div><div class="new">Rör dig fritt i hela rummet</div>
+      <div class="old">Färdiga repliker</div><div class="new">Karaktärer som svarar dig</div>
+      <div class="old">Se världen</div><div class="new">Känn världen</div>
+    </div>
+  </section>
+
+</main>
+<footer class="pad">
+  <div class="stage">
+      <div class="ticket" role="img" aria-label="Biljett till Ambedo, värld Pub, arena 01">
+        <div class="tl">
+          <span class="meta">Biljett · Helsingborg</span>
+          <svg class="twm" viewBox="46 -1510 9366 1530" aria-hidden="true"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588ZM1764.96 0H2172.96V-576C2172.96 -686 2162.96 -933 2158.96 -1145C2207.96 -926 2268.96 -693 2304.96 -576L2480.96 0H2816.96L2989.96 -576C3026.96 -697 3089.96 -943 3137.96 -1170C3133.96 -953 3122.96 -690 3122.96 -576V0H3530.96V-1490H2891.96L2759.96 -1024C2728.96 -915 2683.96 -686 2648.96 -491C2614.96 -686 2567.96 -915 2536.96 -1024L2402.96 -1490H1764.96ZM3763.92 0H4465.92C4788.92 0 4987.92 -177 4987.92 -422C4987.92 -632 4833.92 -769 4641.92 -776V-792C4814.92 -825 4929.92 -953 4929.92 -1118C4929.92 -1344 4749.92 -1490 4409.92 -1490H3763.92ZM4167.92 -322V-638H4363.92C4485.92 -638 4561.92 -579 4561.92 -474C4561.92 -375 4492.92 -322 4357.92 -322ZM4167.92 -888V-1172H4339.92C4439.92 -1172 4513.92 -1121 4513.92 -1030C4513.92 -938 4439.92 -888 4333.92 -888ZM5172.88 0H6242.88V-326H5576.88V-594H6190.88V-912H5576.88V-1164H6246.88V-1490H5172.88ZM7042.84 0C7495.84 0 7782.84 -279 7782.84 -744C7782.84 -1210 7495.84 -1490 7036.84 -1490H6468.84V0ZM6872.84 -344V-1146H7014.84C7248.84 -1146 7376.84 -1056 7376.84 -744C7376.84 -433 7248.84 -344 7026.84 -344ZM8687.8 20C9092.8 20 9411.8 -247 9411.8 -744C9411.8 -1242 9092.8 -1510 8687.8 -1510C8280.8 -1510 7963.8 -1242 7963.8 -744C7963.8 -250 8280.8 20 8687.8 20ZM8687.8 -332C8487.8 -332 8379.8 -477 8379.8 -744C8379.8 -1012 8487.8 -1158 8687.8 -1158C8888.8 -1158 8995.8 -1012 8995.8 -744C8995.8 -477 8888.8 -332 8687.8 -332Z"/></svg>
+          <div class="trow"><div><span class="meta">Värld</span><b>Pub</b></div><div><span class="meta">Tid</span><b>19:30</b></div><div><span class="meta">Längd</span><b>60 minuter</b></div></div>
+        </div>
+        <div class="tr">
+          <div><span class="meta">Arena</span><b>01</b></div>
+          <svg class="tmono" viewBox="46 -1490 1536 1490" aria-hidden="true"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588Z"/></svg>
+        </div>
+      </div>
+  </div>
+</footer>
+</body>
+</html>
