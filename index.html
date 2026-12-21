@@ -72,6 +72,17 @@ footer .stage{display:grid;place-items:center}
 .patch.wip .date{color:var(--ember);display:flex;align-items:center;gap:10px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--ember)}
 @media(max-width:700px){.patch{grid-template-columns:1fr}.patch .date{align-self:start}}
+.talk{z-index:1;background:var(--bg);padding-bottom:clamp(120px,14vw,200px)}
+.talk h2{font-size:clamp(44px,7.5vw,130px);display:inline-block;background:var(--ember);color:#fff;padding:.14em .2em .1em}
+.talk .lead{margin-top:clamp(20px,4vw,48px);font-size:clamp(26px,4vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1;max-width:22ch}
+.chat{margin-top:clamp(20px,4vw,48px);display:grid;gap:6px}
+.chat div{display:grid;grid-template-columns:minmax(90px,.22fr) minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:baseline;padding:clamp(16px,2.2vw,28px) clamp(18px,2.6vw,36px);font-size:clamp(17px,2.2vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.chat span{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
+.chat .you{background:#0d0d0d;color:#bdb9b2}
+.chat .you span{color:#6b6863}
+.chat .npc{background:var(--ember);color:#161616}
+.talk .end{margin-top:clamp(28px,5vw,64px);font-size:clamp(17px,1.6vw,22px);color:#bdb9b2;max-width:38ch}
+@media(max-width:600px){.chat div{grid-template-columns:1fr;gap:6px;padding:14px}}
 footer.pad{z-index:0;min-height:100svh;display:grid;place-items:center;padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px);background:linear-gradient(rgba(10,10,10,.15),rgba(10,10,10,.45)),url(castle.jpg) center/cover}
 footer .stage{width:100%}
 
@@ -132,6 +143,18 @@ footer .stage{width:100%}
       <div class="old">Färdiga repliker</div><div class="new">Karaktärer som svarar dig</div>
       <div class="old">Se världen</div><div class="new">Känn världen</div>
     </div>
+  </section>
+
+  <section class="talk pad">
+    <h2>Prata</h2>
+    <p class="lead">Säg vad du vill. De svarar.</p>
+    <div class="chat" aria-label="Exempel på samtal i puben">
+      <div class="you"><span>Du</span>Jag har inga pengar.</div>
+      <div class="npc"><span>Bartendern</span>Då diskar du. Förklädet hänger där borta.</div>
+      <div class="you"><span>Du</span>Vem är det som sitter i hörnet?</div>
+      <div class="npc"><span>Bartendern</span>Fråga inte. Han har suttit där sedan i tisdags.</div>
+    </div>
+    <p class="end">Ja, det är AI. Men du märker det inte. Du märker bara att bartendern faktiskt lyssnar.</p>
   </section>
 
 </main>
