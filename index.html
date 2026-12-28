@@ -4,112 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ambedo</title>
-<meta name="claude:search" content="Swedish one-page website for Ambedo, a mixed reality arena in Helsingborg, Sweden, building interactive VR worlds. High-energy game-title style with huge uppercase headlines, hard cuts between sections, full-width patch note boxes for the world in development, a section on the idea, an event ticket mock-up, a dark medieval village, and a sunlit castle at the end, all under film grain.">
+<meta name="claude:search" content="Swedish one-page website for Ambedo, a mixed reality arena in Helsingborg, Sweden. Bright app-style layout with a side rail, stat cards, the town of Brunnhamn and its places, fifteen low-poly characters with profiles, a sample conversation, a comparison with ordinary VR, patch notes as checklists and an event ticket.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FF4F1F'/%3E%3Cpath transform='translate(14 80) scale(.0445)' fill='%230F0E17' d='M46%200H498L580%20-286H1038L1124%200H1582L1081%20-1490H529ZM666%20-588C718%20-770%20760%20-964%20801%20-1159C846%20-964%20894%20-770%20948%20-588Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FF4F1F'/%3E%3Cpath transform='translate(14 80) scale(.0445)' fill='%23161616' d='M46%200H498L580%20-286H1038L1124%200H1582L1081%20-1490H529ZM666%20-588C718%20-770%20760%20-964%20801%20-1159C846%20-964%20894%20-770%20948%20-588Z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#161616;--ember:#FF4F1F}
+:root{--bg:#F2EFE9;--paper:#FCFBF8;--ink:#0F0E17;--mute:#66636B;--faint:#A29E9B;--line:rgba(15,14,23,.13);--soft:#E3DFD7;--ember:#FF4F1F}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
-.lbl{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
-.lbl::before{content:"";width:8px;height:8px;background:currentColor}
-.lbl.plain::before{content:none}
-.pad{padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
-.wm{display:block;height:auto;fill:#fff}
-section,footer{position:relative}
-.grain{position:fixed;inset:0;z-index:70;pointer-events:none;background:url(grain.png) repeat;background-size:128px 128px;opacity:.23}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.s{font-size:13px;color:var(--mute)}
+.sub{margin-top:4px;color:var(--mute);font-size:15px}
 
-header{position:absolute;top:clamp(12px,2vw,24px);left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;height:76px}
-header .wm{width:120px}
+/* rail */
+.rail{position:fixed;inset:0 auto 0 0;width:248px;border-right:1px solid var(--line);padding:44px 32px 32px;display:flex;flex-direction:column;gap:36px;background:var(--bg);z-index:5}
+.brand{width:150px;display:block;fill:var(--ink)}
+nav{display:flex;flex-direction:column}
+nav a{text-decoration:none;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;padding:12px 0;color:var(--mute);display:flex;align-items:center;gap:10px}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on::before{content:'';width:10px;height:10px;background:var(--ember);flex:none}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.foot b{font-size:13px;font-weight:700;text-transform:uppercase}
+
+main{margin-left:248px;padding:56px 80px 96px;max-width:1440px}
+section{scroll-margin-top:32px}
+section+section{margin-top:96px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+h3{font-size:15px;font-weight:700;margin:18px 0 8px}
 
 /* hero */
-.hero{z-index:1;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
-.hero .bgi{position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.3),rgba(10,10,10,.7)),url(bg.jpg) center/cover}
-.hero h1{position:relative;font-size:clamp(48px,9vw,150px)}
-.hero h1 .sl{display:inline-block;height:0.7275em;width:0.4316em;margin:0 -0.1416em 0 -0.0967em;background:#FF4F1F;clip-path:polygon(0 100%,0.1953em 100%,100% 0,0.2363em 0)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h1{font-size:clamp(44px,6vw,92px);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+h1 .sl{display:inline-block;height:0.7275em;width:0.4316em;margin:0 -0.1074em 0 -0.0625em;background:var(--ember);clip-path:polygon(0 100%,0.1953em 100%,100% 0,0.2363em 0)}
+.pill{border:1px solid var(--line);background:var(--paper);padding:10px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ember)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-height:148px}
+.stat .k{font-weight:700;font-size:14px}
+.stat .n{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1.05;white-space:nowrap}
+.stat .s{margin-top:auto}
+.stat.hl{background:var(--ember);border-color:var(--ember)}
+.stat.hl .s{color:var(--ink)}
+.shot{margin-top:12px;aspect-ratio:21/9;background:center/cover;border:1px solid var(--line)}
 
+/* world */
+.card{background:var(--paper);border:1px solid var(--line);padding:22px}
+.story p+p{margin-top:14px}
+.story{font-size:17px;padding:28px 26px}
+.areas{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.areas3{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.area{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.area .img{aspect-ratio:16/9;background:center/cover}
+.area .t{padding:18px 22px 22px}
+.area b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.area p{font-size:14px;color:var(--mute)}
+.area .t.mark b::before{content:'';display:inline-block;width:10px;height:10px;background:var(--ember);margin-right:10px;translate:0 -1px}
 
-/* now */
-.now{z-index:1;background:var(--bg);padding-top:clamp(100px,12vw,160px);padding-bottom:clamp(120px,14vw,200px)}
-.now h2,.idea h2{font-size:clamp(44px,7.5vw,130px);display:inline-block;background:var(--ember);color:#fff;padding:.14em .2em .1em}
-.idea h2{padding-top:.28em;padding-bottom:.12em}
-footer .stage{display:grid;place-items:center}
-.ticket{width:min(820px,100%);aspect-ratio:2/1;background:#F2EFE9;color:#161616;border-radius:18px;display:flex;overflow:hidden}
-.ticket .meta{display:block;font-size:clamp(10px,1.6vw,13px);font-weight:500;text-transform:uppercase;letter-spacing:.1em;opacity:.65}
-.ticket b{display:block;white-space:nowrap;font-weight:900;font-size:clamp(18px,3.6vw,30px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
-.tl{flex:1;padding:clamp(18px,5vw,36px);display:flex;flex-direction:column;justify-content:space-between}
+/* characters */
+.pd{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;margin-bottom:28px;align-items:start}
+.face{display:block;aspect-ratio:1;width:100%;background:var(--ink);overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.pname{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.prole{padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}
+.box{background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 12px}
+.pc{all:unset;cursor:pointer;display:flex;flex-direction:column}
+.pc b{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.pc .face{outline:3px solid transparent;outline-offset:-3px}
+.pc:hover .face{outline-color:var(--line)}
+.pc.on .face{outline-color:var(--ember)}
+.pc:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+
+/* talk */
+.lead{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.045em;line-height:1.05;margin-bottom:20px}
+.chat{display:grid;gap:8px}
+.msg{display:flex;gap:16px;align-items:center;padding:16px 20px;border:1px solid var(--line);background:var(--paper);font-size:clamp(17px,1.7vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.msg .who{flex:none;width:92px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.msg.npc{background:var(--ember);border-color:var(--ember)}
+.msg.npc .who{color:var(--ink);display:flex;align-items:center;gap:10px;width:auto;min-width:92px}
+.msg.npc .who img{width:36px;height:36px;display:block;background:var(--ink)}
+.after{margin-top:20px;color:var(--mute);max-width:52ch}
+
+/* compare */
+.cmp{padding:4px 22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:center;font-size:clamp(16px,1.5vw,20px);font-weight:700;letter-spacing:-.02em}
+.row:first-child{border-top:0}
+.row.h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.row .o{color:var(--faint)}
+.row .a{display:flex;align-items:center;gap:12px}
+.row:not(.h) .a::before{content:'';width:10px;height:10px;background:var(--ember);flex:none}
+
+/* updates */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.ver{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.ver b{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.tag{font-size:12px;font-weight:800;padding:6px 10px;border:1px solid var(--line)}
+.tag.go{background:var(--ember);border-color:var(--ember)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:16px;font-weight:600;line-height:24px}
+.todo li:first-child{border-top:0}
+.todo li::before{content:'';width:20px;height:20px;border:2px solid var(--ink);flex:none;margin-top:2px}
+.todo.done li::before{background:var(--ember);border-color:var(--ember)}
+
+/* ticket */
+.stage{background:linear-gradient(rgba(10,10,10,.05),rgba(10,10,10,.3)),url(castle.jpg) center/cover;border:1px solid var(--line);padding:clamp(40px,8vw,120px) clamp(16px,4vw,48px);display:grid;place-items:center}
+.ticket{width:min(760px,100%);aspect-ratio:2/1;background:var(--paper);color:var(--ink);display:flex;overflow:hidden}
+.ticket .meta{display:block;font-size:clamp(10px,1.4vw,12px);font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.ticket b{display:block;white-space:nowrap;font-weight:900;font-size:clamp(17px,2.8vw,28px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.tl{flex:1;padding:clamp(18px,4vw,34px);display:flex;flex-direction:column;justify-content:space-between}
 .twm{width:72%;fill:var(--ember)}
-.trow{display:flex;gap:clamp(14px,4vw,36px)}
-.tr{width:28%;border-left:2px dashed #c9c5be;background:var(--ember);padding:clamp(16px,4vw,30px) clamp(14px,3.4vw,24px);display:flex;flex-direction:column;justify-content:space-between}
-.tmono{width:52%;fill:#161616}
-.idea{z-index:1;background:var(--bg);padding-bottom:clamp(120px,14vw,200px)}
-.vs{margin-top:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px}
-.vs div{padding:clamp(16px,2.2vw,28px) clamp(18px,2.6vw,36px);font-size:clamp(17px,2.2vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;display:flex;align-items:center}
-.vs .old{background:#0d0d0d;color:#6b6863}
-.vs .new{background:var(--ember);color:#161616}
-.vs .h{font-size:15px;font-weight:900;letter-spacing:.1em;text-decoration:none;padding-top:14px;padding-bottom:14px}
-.vs .h.old{color:#6b6863}
-@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.vs div{font-size:15px;padding:14px;hyphens:auto;overflow-wrap:break-word}.vs .h{font-size:13px}}
-.now .frame{margin-top:clamp(20px,4vw,48px);overflow:hidden}
-.now .big{aspect-ratio:16/9;background:url(pub2.jpg) center/cover}
-.now .meta{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#bdb9b2}
+.trow{display:flex;gap:clamp(14px,3.6vw,34px)}
+.tr{width:28%;border-left:2px dashed var(--soft);background:var(--ember);padding:clamp(16px,3.6vw,28px) clamp(14px,3vw,22px);display:flex;flex-direction:column;justify-content:space-between}
+.tr .meta{color:var(--ink);opacity:.7}
+.tmono{width:52%;fill:var(--ink)}
 
-.patch{margin-top:clamp(20px,4vw,48px);background:#0d0d0d;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);padding:clamp(28px,4vw,56px);align-items:center}
-.patch .v{min-width:1.4em;font-size:clamp(80px,12vw,200px);font-weight:900;letter-spacing:-.05em;line-height:.8;color:var(--ember)}
-.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
-.ptop .tag{background:var(--ember);color:#0d0d0d;font-weight:900;padding:5px 10px}
-.patch .date{align-self:center;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#9a968f}
-.patch ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:clamp(17px,1.5vw,20px)}
-.patch li{display:flex;align-items:baseline;gap:14px}
-.patch li::before{content:"";flex:none;width:8px;height:8px;background:var(--ember);translate:0 -2px}
-.patch.wip{background:transparent;outline:2px dashed var(--ember);outline-offset:-2px}
-.patch.wip .v{color:transparent;-webkit-text-stroke:max(2px,.012em) var(--ember)}
-.patch.wip ul{color:#bdb9b2}
-.patch.wip li::before{background:transparent;outline:1.5px solid var(--ember);outline-offset:-1.5px}
-.patch.wip .date{color:var(--ember);display:flex;align-items:center;gap:10px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--ember)}
-@media(max-width:700px){.patch{grid-template-columns:1fr}.patch .date{align-self:start}}
-.talk{z-index:1;background:var(--bg);padding-bottom:clamp(120px,14vw,200px)}
-.talk h2{font-size:clamp(44px,7.5vw,130px);display:inline-block;background:var(--ember);color:#fff;padding:.14em .2em .1em}
-.talk .lead{margin-top:clamp(20px,4vw,48px);font-size:clamp(26px,4vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1;max-width:22ch}
-.chat{margin-top:clamp(20px,4vw,48px);display:grid;gap:6px}
-.chat div{display:grid;grid-template-columns:minmax(90px,.22fr) minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:baseline;padding:clamp(16px,2.2vw,28px) clamp(18px,2.6vw,36px);font-size:clamp(17px,2.2vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.chat span{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
-.chat .you{background:#0d0d0d;color:#bdb9b2}
-.chat .you span{color:#6b6863}
-.chat .npc{background:var(--ember);color:#161616}
-.talk .end{margin-top:clamp(28px,5vw,64px);font-size:clamp(17px,1.6vw,22px);color:#bdb9b2;max-width:38ch}
-@media(max-width:600px){.chat div{grid-template-columns:1fr;gap:6px;padding:14px}}
-footer.pad{z-index:0;min-height:100svh;display:grid;place-items:center;padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px);background:linear-gradient(rgba(10,10,10,.15),rgba(10,10,10,.45)),url(castle.jpg) center/cover}
-footer .stage{width:100%}
-
-@media(max-width:700px){footer.pad{background-position:72% center}}
-
+@media(max-width:1200px){main{padding:44px 40px 72px}.people{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.areas3{grid-template-columns:1fr}.pd{grid-template-columns:200px minmax(0,1fr);gap:24px}.people{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){
+ .rail{position:sticky;top:0;inset:auto;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px 0;gap:6px}
+ .brand{width:104px}
+ nav{flex-direction:row;gap:18px;overflow-x:auto;scrollbar-width:none}
+ nav a{font-size:13px;white-space:nowrap;padding:10px 0 12px;flex:none}
+ nav a.on::before{width:8px;height:8px}
+ .foot{display:none}
+ main{margin-left:0;padding:28px 20px 64px}
+ section{scroll-margin-top:110px}
+ section+section{margin-top:64px}
+ .areas,.g2{grid-template-columns:1fr}
+ .pd{grid-template-columns:1fr}
+ .pd .face.big{max-width:220px}
+ .people{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{min-height:120px;padding:16px}
+ .stat .n{font-size:32px}
+ .shot{aspect-ratio:4/3}
+ .msg{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+ .row{gap:12px}
+ .ticket{aspect-ratio:auto;min-height:190px}
+ .trow{flex-wrap:wrap;row-gap:10px}
+ .ticket b{font-size:16px}
+}
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<header class="pad">
-  <svg class="wm" viewBox="46 -1510 9366 1530" role="img" aria-label="AMBEDO"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588ZM1764.96 0H2172.96V-576C2172.96 -686 2162.96 -933 2158.96 -1145C2207.96 -926 2268.96 -693 2304.96 -576L2480.96 0H2816.96L2989.96 -576C3026.96 -697 3089.96 -943 3137.96 -1170C3133.96 -953 3122.96 -690 3122.96 -576V0H3530.96V-1490H2891.96L2759.96 -1024C2728.96 -915 2683.96 -686 2648.96 -491C2614.96 -686 2567.96 -915 2536.96 -1024L2402.96 -1490H1764.96ZM3763.92 0H4465.92C4788.92 0 4987.92 -177 4987.92 -422C4987.92 -632 4833.92 -769 4641.92 -776V-792C4814.92 -825 4929.92 -953 4929.92 -1118C4929.92 -1344 4749.92 -1490 4409.92 -1490H3763.92ZM4167.92 -322V-638H4363.92C4485.92 -638 4561.92 -579 4561.92 -474C4561.92 -375 4492.92 -322 4357.92 -322ZM4167.92 -888V-1172H4339.92C4439.92 -1172 4513.92 -1121 4513.92 -1030C4513.92 -938 4439.92 -888 4333.92 -888ZM5172.88 0H6242.88V-326H5576.88V-594H6190.88V-912H5576.88V-1164H6246.88V-1490H5172.88ZM7042.84 0C7495.84 0 7782.84 -279 7782.84 -744C7782.84 -1210 7495.84 -1490 7036.84 -1490H6468.84V0ZM6872.84 -344V-1146H7014.84C7248.84 -1146 7376.84 -1056 7376.84 -744C7376.84 -433 7248.84 -344 7026.84 -344ZM8687.8 20C9092.8 20 9411.8 -247 9411.8 -744C9411.8 -1242 9092.8 -1510 8687.8 -1510C8280.8 -1510 7963.8 -1242 7963.8 -744C7963.8 -250 8280.8 20 8687.8 20ZM8687.8 -332C8487.8 -332 8379.8 -477 8379.8 -744C8379.8 -1012 8487.8 -1158 8687.8 -1158C8888.8 -1158 8995.8 -1012 8995.8 -744C8995.8 -477 8888.8 -332 8687.8 -332Z"/></svg>
-  <span class="lbl plain">Helsingborg</span>
-</header>
+<aside class="rail">
+  <a href="#oversikt" aria-label="Till toppen"><svg class="brand" viewBox="46 -1510 9366 1530" role="img" aria-label="AMBEDO"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588ZM1764.96 0H2172.96V-576C2172.96 -686 2162.96 -933 2158.96 -1145C2207.96 -926 2268.96 -693 2304.96 -576L2480.96 0H2816.96L2989.96 -576C3026.96 -697 3089.96 -943 3137.96 -1170C3133.96 -953 3122.96 -690 3122.96 -576V0H3530.96V-1490H2891.96L2759.96 -1024C2728.96 -915 2683.96 -686 2648.96 -491C2614.96 -686 2567.96 -915 2536.96 -1024L2402.96 -1490H1764.96ZM3763.92 0H4465.92C4788.92 0 4987.92 -177 4987.92 -422C4987.92 -632 4833.92 -769 4641.92 -776V-792C4814.92 -825 4929.92 -953 4929.92 -1118C4929.92 -1344 4749.92 -1490 4409.92 -1490H3763.92ZM4167.92 -322V-638H4363.92C4485.92 -638 4561.92 -579 4561.92 -474C4561.92 -375 4492.92 -322 4357.92 -322ZM4167.92 -888V-1172H4339.92C4439.92 -1172 4513.92 -1121 4513.92 -1030C4513.92 -938 4439.92 -888 4333.92 -888ZM5172.88 0H6242.88V-326H5576.88V-594H6190.88V-912H5576.88V-1164H6246.88V-1490H5172.88ZM7042.84 0C7495.84 0 7782.84 -279 7782.84 -744C7782.84 -1210 7495.84 -1490 7036.84 -1490H6468.84V0ZM6872.84 -344V-1146H7014.84C7248.84 -1146 7376.84 -1056 7376.84 -744C7376.84 -433 7248.84 -344 7026.84 -344ZM8687.8 20C9092.8 20 9411.8 -247 9411.8 -744C9411.8 -1242 9092.8 -1510 8687.8 -1510C8280.8 -1510 7963.8 -1242 7963.8 -744C7963.8 -250 8280.8 20 8687.8 20ZM8687.8 -332C8487.8 -332 8379.8 -477 8379.8 -744C8379.8 -1012 8487.8 -1158 8687.8 -1158C8888.8 -1158 8995.8 -1012 8995.8 -744C8995.8 -477 8888.8 -332 8687.8 -332Z"/></svg></a>
+  <nav id="nav" aria-label="Sektioner">
+    <a href="#oversikt" class="on">Översikt</a>
+    <a href="#varlden">Världen</a>
+    <a href="#karaktarer">Karaktärer</a>
+    <a href="#prata">Prata</a>
+    <a href="#iden">Idén</a>
+    <a href="#uppdateringar">Uppdateringar</a>
+    <a href="#biljett">Biljett</a>
+  </nav>
+  <div class="foot"><b>Helsingborg</b><span class="s">Version 0.2</span></div>
+</aside>
+
 <main>
-  <section class="hero pad">
-    <div class="bgi" aria-hidden="true"></div>
-    <h1 aria-label="Upplev Ambedo">Upplev<span class="sl" aria-hidden="true"></span><wbr>Ambedo</h1>
+  <section id="oversikt">
+    <div class="top">
+      <h1 aria-label="Upplev Ambedo">Upplev<span class="sl" aria-hidden="true"></span><wbr>Ambedo</h1>
+      <span class="pill"><i></i>Version 0.2 pågår</span>
+    </div>
+    <div class="stats">
+      <div class="stat hl"><span class="k">Värld</span><span class="n">1</span><span class="s">Brunnhamn, en liten medeltida stad</span></div>
+      <div class="stat"><span class="k">Karaktärer</span><span class="n">15</span><span class="s">Som du kan prata med</span></div>
+      <div class="stat"><span class="k">Speltid</span><span class="n">60 min</span><span class="s">Per besök</span></div>
+      <div class="stat"><span class="k">Kontroller</span><span class="n">0</span><span class="s">Du använder dina egna händer</span></div>
+    </div>
+    <div class="shot" style="background-image:url(bg.jpg)" role="img" aria-label="Brunnhamn i skymningen, korsvirkeshus längs en blöt gata"></div>
   </section>
 
+  <section id="varlden">
+    <div class="sec-h"><div><h2>Världen</h2><p class="sub">Vad spelet handlar om, och var det utspelar sig</p></div></div>
+    <div class="card story">
+      <p>Brunnhamn är en liten stad med ett krig långt borta i öst. Du kommer fram en sen sommareftermiddag, och folk pratar med dig.</p>
+      <p>På krogen säger gamle Holmger att ett ljus blinkar tre gånger uppe på Klockberget om nätterna. Ingen tror honom. Ute på torget pratar Ingemund om en främling som köper två limpor varje kväll och går mot samma berg.</p>
+      <p>Ingen i stan har lagt ihop de två. Det kan du.</p>
+    </div>
+    <div class="areas">
+      <div class="area"><div class="img" style="background-image:url(bg.jpg)" role="img" aria-label="Gata i Brunnhamn"></div><div class="t"><b>Brunnhamn</b><p>En liten medeltida stad. Låg sol och kullersten som glänser efter regnet. Vimplar i olika färger hänger mellan husen.</p></div></div>
+      <div class="area"><div class="img" style="background-image:url(pub2.jpg)" role="img" aria-label="Fyra vyer inifrån Birgers krog"></div><div class="t"><b>Birgers krog</b><p>Ett rum med dörr ut mot torget. Bardisk längs bortre väggen, eldstad till höger och två runda bord vid dörren.</p></div></div>
+    </div>
+    <div class="areas3">
+      <div class="area"><div class="t mark"><b>Torget</b><p>Litet, med hus runt om. Ingemunds stånd med randigt tak, och Hemmings bänk bland tunnorna.</p></div></div>
+      <div class="area"><div class="t mark"><b>Gränden</b><p>Smal, och går under två valv förbi krogens långsida där veden ligger staplad.</p></div></div>
+      <div class="area"><div class="t mark"><b>Klockberget</b><p>Den grå toppen ovanför taken. Här hölls varningselden, och här blinkar ljuset om nätterna.</p></div></div>
+    </div>
+  </section>
 
-  <section class="now pad">
-    <h2>Pub</h2>
-    <div class="frame"><div class="big" role="img" aria-label="Fyra vyer inifrån puben: bardisken, hyllor med flaskor, en öppen spis och bartendern"></div></div>
-    <div class="patch wip">
-      <b class="v">0.2</b>
-      <div class="pbody">
-        <ul>
+  <section id="karaktarer">
+    <div class="sec-h"><div><h2>Karaktärer</h2><p class="sub">Klicka på ett ansikte för att läsa om dem</p></div></div>
+    <article class="pd" data-p="0">
+  <span class="face big"><img src="faces/Birger.jpg" alt="Birger" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Birger</h2><p class="prole">Krögare</p><h3>Vem de är</h3><p class="box">Runt femtio. Står bakom sin egen bardisk och ser hela rummet och dörren. Brygger ölet själv. Var båtkarl i tolv år och lärde sig aldrig simma.</p><h3>Personlighet</h3><p class="box">Varm men torr, med ett halvt leende. Samlar på människor: den som sitter vid hans bardisk får berätta om sig själv. Gissar folks yrke på händerna och har ofta fel. Stolt över sitt öl, hatar dålig sång.</p><h3>Hur de pratar</h3><p class="box">Torr och varm, låg röst. Slutar gärna med en liten vändning.</p></div>
+</article>
+<article class="pd" data-p="1" hidden>
+  <span class="face big"><img src="faces/Holmger.jpg" alt="Holmger" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Holmger</h2><p class="prole">Före detta vårdkasvakt</p><h3>Vem de är</h3><p class="box">Nära sjuttio. Sitter på sin pall vid det runda bordet till vänster innanför dörren. Grön tunika, dåligt knä. Vaktade varningselden på Klockberget i tjugo år.</p><h3>Personlighet</h3><p class="box">Långsam. Älskar att prata, mest om gamla tider, och skryter för att slippa det som gör ont. Ensam på kvällarna, så han blir glad när någon stannar, men säger det aldrig. Klagar på ölet men dricker det.</p><h3>Hur de pratar</h3><p class="box">Långsamt och lite knarrigt, med små pauser. Säker på det som var, muttrar om det som är.</p></div>
+</article>
+<article class="pd" data-p="2" hidden>
+  <span class="face big"><img src="faces/Ingemund.jpg" alt="Ingemund" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Ingemund</h2><p class="prole">Säljer äpplen och bröd</p><h3>Vem de är</h3><p class="box">Runt trettio. Står bakom sitt stånd på torget, under det randiga taket. Har en åsna som heter Biskopen som äter upp vinsten.</p><h3>Personlighet</h3><p class="box">Pratsam, snabb och lite för säker på sig själv. Nyfiken som en skata. Kan allas skvaller och överdriver det. Lovar att hålla tyst, och gör det inte.</p><h3>Hur de pratar</h3><p class="box">Snabbt. Hoppar mellan ämnen och sänker rösten när det blir saftigt.</p></div>
+</article>
+<article class="pd" data-p="3" hidden>
+  <span class="face big"><img src="faces/Tyrgils.jpg" alt="Tyrgils" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Tyrgils</h2><p class="prole">Gammal skomakare</p><h3>Vem de är</h3><p class="box">Nära sjuttio. Sitter vid fönstret på krogen, i grön hatt.</p><h3>Personlighet</h3><p class="box">Lugn. Få ord, långa tankar. Tittar på folks skor före ansiktet. Döv på ena örat, och skyller på det när han inte vill svara.</p><h3>Hur de pratar</h3><p class="box">Få ord. Hör ibland fel och svarar på det han hörde.</p></div>
+</article>
+<article class="pd" data-p="4" hidden>
+  <span class="face big"><img src="faces/Algot.jpg" alt="Algot" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Algot</h2><p class="prole">Holmgers vän</p><h3>Vem de är</h3><p class="box">Sitter på bänken längs väggen vid Holmgers bord. Det närmaste Holmger har en familj. De retas hela tiden.</p></div>
+</article>
+<article class="pd" data-p="5" hidden>
+  <span class="face big"><img src="faces/Torkel.jpg" alt="Torkel" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Torkel</h2><p class="prole">På torget</p><h3>Vem de är</h3><p class="box">Står vid Ingemunds stånd och pratar med Eskil. Något med hans hatt är en öm punkt, enligt Ingemund.</p></div>
+</article>
+<article class="pd" data-p="6" hidden>
+  <span class="face big"><img src="faces/Eskil.jpg" alt="Eskil" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Eskil</h2><p class="prole">På torget</p><h3>Vem de är</h3><p class="box">Står vid Ingemunds stånd och pratar med Torkel.</p></div>
+</article>
+<article class="pd" data-p="7" hidden>
+  <span class="face big"><img src="faces/Hemming.jpg" alt="Hemming" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Hemming</h2><p class="prole">På torget</p><h3>Vem de är</h3><p class="box">Sitter på en bänk bland tunnorna, mitt emot Ingemunds stånd.</p></div>
+</article>
+<article class="pd" data-p="8" hidden>
+  <span class="face big"><img src="faces/Botvid.jpg" alt="Botvid" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Botvid</h2><p class="prole">Nere på gatan</p><h3>Vem de är</h3><p class="box">Står nere på gatan och pratar med Ragvald.</p></div>
+</article>
+<article class="pd" data-p="9" hidden>
+  <span class="face big"><img src="faces/Ragvald.jpg" alt="Ragvald" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Ragvald</h2><p class="prole">Nere på gatan</p><h3>Vem de är</h3><p class="box">Står nere på gatan och pratar med Botvid.</p></div>
+</article>
+<article class="pd" data-p="10" hidden>
+  <span class="face big"><img src="faces/Erland.jpg" alt="Erland" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Erland</h2><p class="prole">Går på gatan</p><h3>Vem de är</h3><p class="box">Går fram och tillbaka på gatan.</p></div>
+</article>
+<article class="pd" data-p="11" hidden>
+  <span class="face big"><img src="faces/Gudmund.jpg" alt="Gudmund" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Gudmund</h2><p class="prole">Går på gatan</p><h3>Vem de är</h3><p class="box">Går fram och tillbaka på gatan.</p></div>
+</article>
+<article class="pd" data-p="12" hidden>
+  <span class="face big"><img src="faces/Kettil.jpg" alt="Kettil" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Kettil</h2><p class="prole">I gränden</p><h3>Vem de är</h3><p class="box">Lutar sig mot väggen i gränden.</p></div>
+</article>
+<article class="pd" data-p="13" hidden>
+  <span class="face big"><img src="faces/Assar.jpg" alt="Assar" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Assar</h2><p class="prole">I gränden</p><h3>Vem de är</h3><p class="box">Sitter på en bänk i gränden.</p></div>
+</article>
+<article class="pd" data-p="14" hidden>
+  <span class="face big"><img src="faces/Sune.jpg" alt="Sune" loading="lazy"></span>
+  <div class="pdt"><h2 class="pname">Sune</h2><p class="prole">Vid krogväggen</p><h3>Vem de är</h3><p class="box">Driver runt vid veden längs krogens långsida.</p></div>
+</article>
+    <div class="people">
+<button class="pc on" data-p="0" aria-pressed="true"><span class="face"><img src="faces/Birger.jpg" alt="" loading="lazy"></span><b>Birger</b><span class="s">Krögare</span></button>
+<button class="pc" data-p="1" aria-pressed="false"><span class="face"><img src="faces/Holmger.jpg" alt="" loading="lazy"></span><b>Holmger</b><span class="s">Före detta vårdkasvakt</span></button>
+<button class="pc" data-p="2" aria-pressed="false"><span class="face"><img src="faces/Ingemund.jpg" alt="" loading="lazy"></span><b>Ingemund</b><span class="s">Säljer äpplen och bröd</span></button>
+<button class="pc" data-p="3" aria-pressed="false"><span class="face"><img src="faces/Tyrgils.jpg" alt="" loading="lazy"></span><b>Tyrgils</b><span class="s">Gammal skomakare</span></button>
+<button class="pc" data-p="4" aria-pressed="false"><span class="face"><img src="faces/Algot.jpg" alt="" loading="lazy"></span><b>Algot</b><span class="s">Holmgers vän</span></button>
+<button class="pc" data-p="5" aria-pressed="false"><span class="face"><img src="faces/Torkel.jpg" alt="" loading="lazy"></span><b>Torkel</b><span class="s">På torget</span></button>
+<button class="pc" data-p="6" aria-pressed="false"><span class="face"><img src="faces/Eskil.jpg" alt="" loading="lazy"></span><b>Eskil</b><span class="s">På torget</span></button>
+<button class="pc" data-p="7" aria-pressed="false"><span class="face"><img src="faces/Hemming.jpg" alt="" loading="lazy"></span><b>Hemming</b><span class="s">På torget</span></button>
+<button class="pc" data-p="8" aria-pressed="false"><span class="face"><img src="faces/Botvid.jpg" alt="" loading="lazy"></span><b>Botvid</b><span class="s">Nere på gatan</span></button>
+<button class="pc" data-p="9" aria-pressed="false"><span class="face"><img src="faces/Ragvald.jpg" alt="" loading="lazy"></span><b>Ragvald</b><span class="s">Nere på gatan</span></button>
+<button class="pc" data-p="10" aria-pressed="false"><span class="face"><img src="faces/Erland.jpg" alt="" loading="lazy"></span><b>Erland</b><span class="s">Går på gatan</span></button>
+<button class="pc" data-p="11" aria-pressed="false"><span class="face"><img src="faces/Gudmund.jpg" alt="" loading="lazy"></span><b>Gudmund</b><span class="s">Går på gatan</span></button>
+<button class="pc" data-p="12" aria-pressed="false"><span class="face"><img src="faces/Kettil.jpg" alt="" loading="lazy"></span><b>Kettil</b><span class="s">I gränden</span></button>
+<button class="pc" data-p="13" aria-pressed="false"><span class="face"><img src="faces/Assar.jpg" alt="" loading="lazy"></span><b>Assar</b><span class="s">I gränden</span></button>
+<button class="pc" data-p="14" aria-pressed="false"><span class="face"><img src="faces/Sune.jpg" alt="" loading="lazy"></span><b>Sune</b><span class="s">Vid krogväggen</span></button>
+    </div>
+  </section>
+
+  <section id="prata">
+    <div class="sec-h"><div><h2>Prata</h2><p class="sub">Inget manus. Du säger vad du vill.</p></div></div>
+    <p class="lead">Säg vad du vill. De svarar.</p>
+    <div class="chat" aria-label="Exempel på samtal på krogen">
+      <div class="msg"><span class="who">Du</span>Jag har inga pengar.</div>
+      <div class="msg npc"><span class="who"><img src="faces/Birger.jpg" alt="">Birger</span>Då diskar du. Förklädet hänger där borta.</div>
+      <div class="msg"><span class="who">Du</span>Vem är det som sitter i hörnet?</div>
+      <div class="msg npc"><span class="who"><img src="faces/Birger.jpg" alt="">Birger</span>Fråga inte. Han har suttit där sedan i tisdags.</div>
+    </div>
+    <p class="after">Ja, det är AI. Men du märker det inte. Du märker bara att Birger faktiskt lyssnar.</p>
+  </section>
+
+  <section id="iden">
+    <div class="sec-h"><div><h2>Idén</h2><p class="sub">Vad som skiljer Ambedo från vanlig VR</p></div></div>
+    <div class="card cmp" role="table" aria-label="Vanlig VR jämfört med Ambedo">
+      <div class="row h" role="row"><span class="o" role="columnheader">Vanlig VR</span><span class="a" role="columnheader">Ambedo</span></div>
+      <div class="row" role="row"><span class="o" role="cell">Handkontroller</span><span class="a" role="cell">Dina egna händer</span></div>
+      <div class="row" role="row"><span class="o" role="cell">Inget att interagera med</span><span class="a" role="cell">Riktiga väggar och föremål</span></div>
+      <div class="row" role="row"><span class="o" role="cell">Stå still på en plats</span><span class="a" role="cell">Rör dig fritt i hela rummet</span></div>
+      <div class="row" role="row"><span class="o" role="cell">Färdiga repliker</span><span class="a" role="cell">Karaktärer som svarar dig</span></div>
+      <div class="row" role="row"><span class="o" role="cell">Se världen</span><span class="a" role="cell">Känn världen</span></div>
+    </div>
+  </section>
+
+  <section id="uppdateringar">
+    <div class="sec-h"><div><h2>Uppdateringar</h2><p class="sub">Vad vi jobbar på nu, och vad som redan är klart</p></div></div>
+    <div class="g2">
+      <div class="card">
+        <div class="ver"><b>0.2</b><span class="tag go">Pågår</span></div>
+        <ul class="todo">
           <li>Exakta mått som matchar det riktiga rummet.</li>
           <li>Precisa handrörelser och grepp.</li>
           <li>Ljudeffekter på interaktiva föremål.</li>
@@ -117,61 +316,46 @@ footer .stage{width:100%}
           <li>Enkel startmeny för att spela.</li>
         </ul>
       </div>
-      <span class="date"><i class="dot"></i>Pågår</span>
-    </div>
-    <div class="patch">
-      <b class="v">0.1</b>
-      <div class="pbody">
-        <ul>
+      <div class="card">
+        <div class="ver"><b>0.1</b><span class="tag">December 2026</span></div>
+        <ul class="todo done">
           <li>Första världen skapad.</li>
           <li>Handkontrollerna bytta mot handrörelser.</li>
           <li>Manuell kalibrering: lägg headsetet på en fast plats i rummet innan start.</li>
         </ul>
       </div>
-      <span class="date">December 2026</span>
     </div>
   </section>
 
-  <section class="idea pad">
-    <h2>Idén</h2>
-    <div class="vs" role="table" aria-label="Vanlig VR jämfört med Ambedo">
-      <div class="h old" role="columnheader">Vanlig VR</div>
-      <div class="h new" role="columnheader">Ambedo</div>
-      <div class="old">Handkontroller</div><div class="new">Dina egna händer</div>
-      <div class="old">Inget att interagera med</div><div class="new">Riktiga väggar och föremål</div>
-      <div class="old">Stå still på en plats</div><div class="new">Rör dig fritt i hela rummet</div>
-      <div class="old">Färdiga repliker</div><div class="new">Karaktärer som svarar dig</div>
-      <div class="old">Se världen</div><div class="new">Känn världen</div>
-    </div>
-  </section>
-
-  <section class="talk pad">
-    <h2>Prata</h2>
-    <p class="lead">Säg vad du vill. De svarar.</p>
-    <div class="chat" aria-label="Exempel på samtal i puben">
-      <div class="you"><span>Du</span>Jag har inga pengar.</div>
-      <div class="npc"><span>Bartendern</span>Då diskar du. Förklädet hänger där borta.</div>
-      <div class="you"><span>Du</span>Vem är det som sitter i hörnet?</div>
-      <div class="npc"><span>Bartendern</span>Fråga inte. Han har suttit där sedan i tisdags.</div>
-    </div>
-    <p class="end">Ja, det är AI. Men du märker det inte. Du märker bara att bartendern faktiskt lyssnar.</p>
-  </section>
-
-</main>
-<footer class="pad">
-  <div class="stage">
-      <div class="ticket" role="img" aria-label="Biljett till Ambedo, värld Pub, arena 01">
+  <section id="biljett">
+    <div class="sec-h"><div><h2>Biljett</h2><p class="sub">Arena 01 i Helsingborg</p></div></div>
+    <div class="stage">
+      <div class="ticket" role="img" aria-label="Biljett till Ambedo, värld Brunnhamn, arena 01">
         <div class="tl">
           <span class="meta">Biljett · Helsingborg</span>
           <svg class="twm" viewBox="46 -1510 9366 1530" aria-hidden="true"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588ZM1764.96 0H2172.96V-576C2172.96 -686 2162.96 -933 2158.96 -1145C2207.96 -926 2268.96 -693 2304.96 -576L2480.96 0H2816.96L2989.96 -576C3026.96 -697 3089.96 -943 3137.96 -1170C3133.96 -953 3122.96 -690 3122.96 -576V0H3530.96V-1490H2891.96L2759.96 -1024C2728.96 -915 2683.96 -686 2648.96 -491C2614.96 -686 2567.96 -915 2536.96 -1024L2402.96 -1490H1764.96ZM3763.92 0H4465.92C4788.92 0 4987.92 -177 4987.92 -422C4987.92 -632 4833.92 -769 4641.92 -776V-792C4814.92 -825 4929.92 -953 4929.92 -1118C4929.92 -1344 4749.92 -1490 4409.92 -1490H3763.92ZM4167.92 -322V-638H4363.92C4485.92 -638 4561.92 -579 4561.92 -474C4561.92 -375 4492.92 -322 4357.92 -322ZM4167.92 -888V-1172H4339.92C4439.92 -1172 4513.92 -1121 4513.92 -1030C4513.92 -938 4439.92 -888 4333.92 -888ZM5172.88 0H6242.88V-326H5576.88V-594H6190.88V-912H5576.88V-1164H6246.88V-1490H5172.88ZM7042.84 0C7495.84 0 7782.84 -279 7782.84 -744C7782.84 -1210 7495.84 -1490 7036.84 -1490H6468.84V0ZM6872.84 -344V-1146H7014.84C7248.84 -1146 7376.84 -1056 7376.84 -744C7376.84 -433 7248.84 -344 7026.84 -344ZM8687.8 20C9092.8 20 9411.8 -247 9411.8 -744C9411.8 -1242 9092.8 -1510 8687.8 -1510C8280.8 -1510 7963.8 -1242 7963.8 -744C7963.8 -250 8280.8 20 8687.8 20ZM8687.8 -332C8487.8 -332 8379.8 -477 8379.8 -744C8379.8 -1012 8487.8 -1158 8687.8 -1158C8888.8 -1158 8995.8 -1012 8995.8 -744C8995.8 -477 8888.8 -332 8687.8 -332Z"/></svg>
-          <div class="trow"><div><span class="meta">Värld</span><b>Pub</b></div><div><span class="meta">Tid</span><b>19:30</b></div><div><span class="meta">Längd</span><b>60 minuter</b></div></div>
+          <div class="trow"><div><span class="meta">Värld</span><b>Brunnhamn</b></div><div><span class="meta">Tid</span><b>19:30</b></div><div><span class="meta">Längd</span><b>60 min</b></div></div>
         </div>
         <div class="tr">
           <div><span class="meta">Arena</span><b>01</b></div>
           <svg class="tmono" viewBox="46 -1490 1536 1490" aria-hidden="true"><path d="M46 0H498L580 -286H1038L1124 0H1582L1081 -1490H529ZM666 -588C718 -770 760 -964 801 -1159C846 -964 894 -770 948 -588Z"/></svg>
         </div>
       </div>
-  </div>
-</footer>
+    </div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.pc').forEach(b=>b.addEventListener('click',()=>{
+  const i=b.dataset.p;
+  document.querySelectorAll('.pc').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('.pd').forEach(d=>d.hidden=d.dataset.p!==i);
+  const d=document.querySelector('.pd[data-p="'+i+'"]');
+  if(d.getBoundingClientRect().top<0) d.scrollIntoView();
+}));
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script>
 </body>
 </html>
