@@ -204,6 +204,15 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 .ver b{font-size:clamp(40px,4vw,64px)}
 .g2 .card{padding:clamp(22px,2.4vw,34px)}
 @media(max-width:860px){#oversikt{min-height:0}.row{font-size:16px;padding:14px 0}}
+.chat{display:flex;flex-direction:column;gap:14px}
+.bub{max-width:78%;font-size:clamp(17px,1.6vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.bub.me{align-self:flex-end;background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:18px 18px 4px 18px}
+.bub.npc{align-self:flex-start;display:flex;align-items:flex-end;gap:10px}
+.bub.npc img{width:44px;height:44px;border-radius:50%;flex:none;background:var(--ink);display:block}
+.bub.npc p{background:var(--ember);padding:14px 20px;border-radius:18px 18px 18px 4px}
+.talk .after{text-align:right}
+@media(max-width:1000px){.talk .after{text-align:left}}
+@media(max-width:860px){.bub{max-width:88%}.bub.npc img{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -329,10 +338,10 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
     <div class="sec-h"><div><h2>Prata</h2></div></div>
     <div class="talk"><p class="lead">Säg vad du vill.<br>De svarar.</p>
     <div class="chat" aria-label="Exempel på samtal på krogen">
-      <div class="msg"><span class="who">Du</span>Jag har inga pengar.</div>
-      <div class="msg npc"><span class="who"><img src="faces/Birger.jpg" alt="">Birger</span>Då diskar du. Förklädet hänger där borta.</div>
-      <div class="msg"><span class="who">Du</span>Vem är det som sitter i hörnet?</div>
-      <div class="msg npc"><span class="who"><img src="faces/Birger.jpg" alt="">Birger</span>Fråga inte. Han har suttit där sedan i tisdags.</div>
+      <div class="bub me" aria-label="Du">Jag har inga pengar.</div>
+      <div class="bub npc"><img src="faces/Birger.jpg" alt="Birger"><p>Då diskar du. Förklädet hänger där borta.</p></div>
+      <div class="bub me" aria-label="Du">Vem sitter i hörnet?</div>
+      <div class="bub npc"><img src="faces/Birger.jpg" alt="Birger"><p>Fråga inte. Han har suttit där sedan i tisdags.</p></div>
     </div>
     <p class="after">Ja, det är AI. Du märker bara att Birger lyssnar.</p></div>
   </section>
