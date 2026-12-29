@@ -174,7 +174,7 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 .pd{display:block;margin:0}
 .pdt{background:var(--paper);border:1px solid var(--line);border-top:0;padding:18px 20px;display:flex;flex-direction:column;gap:2px}
 .pname{font-size:clamp(28px,2.8vw,44px);font-weight:900;letter-spacing:-.05em;line-height:1;border:0;padding:0}
-.prole{color:var(--mute);font-weight:600}
+.prole{color:var(--mute);font-weight:600;border:0;padding:0}
 .pline{margin-top:10px;font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
 .pline::before{content:'';width:10px;height:10px;background:var(--ember);flex:none}
 .people{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px}
@@ -213,6 +213,13 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 .talk .after{text-align:right}
 @media(max-width:1000px){.talk .after{text-align:left}}
 @media(max-width:860px){.bub{max-width:88%}.bub.npc img{width:34px;height:34px}}
+.talk2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:24px;align-items:stretch}
+.conv{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,28px)}
+.b2{font-size:clamp(28px,3.6vw,60px);font-weight:900;letter-spacing:-.045em;line-height:1.05;padding:.38em .6em .42em;max-width:85%}
+.b2.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:.5em .5em .12em .5em}
+.b2.him{align-self:flex-start;background:var(--ember);border-radius:.5em .5em .5em .12em}
+.fine{margin-top:auto;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.talk2{grid-template-columns:1fr}.who2{display:grid;grid-template-columns:120px minmax(0,1fr)}.who2 .pdt{border-top:1px solid var(--line);border-left:0}.fine{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -335,15 +342,15 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
   </section>
 
   <section id="prata" class="screen">
-    <div class="sec-h"><div><h2>Prata</h2></div></div>
-    <div class="talk"><p class="lead">Säg vad du vill.<br>De svarar.</p>
-    <div class="chat" aria-label="Exempel på samtal på krogen">
-      <div class="bub me" aria-label="Du">Jag har inga pengar.</div>
-      <div class="bub npc"><img src="faces/Birger.jpg" alt="Birger"><p>Då diskar du. Förklädet hänger där borta.</p></div>
-      <div class="bub me" aria-label="Du">Vem sitter i hörnet?</div>
-      <div class="bub npc"><img src="faces/Birger.jpg" alt="Birger"><p>Fråga inte. Han har suttit där sedan i tisdags.</p></div>
+    <div class="sec-h"><h2>Prata</h2><p class="hook">Inget manus. Säg vad du vill.</p></div>
+    <div class="talk2">
+      <div class="who2"><span class="face"><img src="faces/Birger.jpg" alt="Birger, krögaren"></span><div class="pdt"><b class="pname">Birger</b><span class="prole">Krögare</span></div></div>
+      <div class="conv" aria-label="Exempel på samtal med Birger">
+        <p class="b2 me">Jag har inga pengar.</p>
+        <p class="b2 him">Då diskar du.</p>
+        <p class="fine">Ja, det är AI. Du märker bara att han lyssnar.</p>
+      </div>
     </div>
-    <p class="after">Ja, det är AI. Du märker bara att Birger lyssnar.</p></div>
   </section>
 
   <section id="iden" class="screen">
