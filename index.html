@@ -223,6 +223,9 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 .pline{white-space:nowrap}
 .pdt{height:150px;justify-content:center}
 /* versioner: det som är klart är nedtonat */
+.card.now{color:var(--ember)}
+.now .tag{color:var(--ink)}
+.now .todo li::before{border-color:var(--ember)}
 .card.old{background:none;color:#8C8884}
 .old .tag{border-color:var(--line)}
 .old .todo li{font-weight:500}
@@ -367,7 +370,7 @@ main{padding-bottom:56px}
   <section id="uppdateringar" class="screen">
     <div class="sec-h"><div><h2>Uppdateringar</h2></div></div>
     <div class="g2">
-      <div class="card">
+      <div class="card now">
         <div class="ver"><b>0.4</b><span class="tag go">Pågår</span></div>
         <ul class="todo">
           <li>Mer detaljerade NPC:er.</li>
