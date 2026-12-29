@@ -222,17 +222,16 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 /* karaktärskortet har alltid samma storlek */
 .pline{white-space:nowrap}
 .pdt{height:150px;justify-content:center}
-/* versioner */
-.ver b em{font-style:normal;color:var(--mute)}
-.ck{width:clamp(36px,3.2vw,52px);aspect-ratio:1;border:3px solid var(--ink);flex:none;display:grid;place-items:center}
-.ck.on{background:var(--ember);border-color:var(--ember)}
-.ck svg{width:78%;fill:none;stroke:var(--ink);stroke-width:3.4}
-.todo.done li::before{background:var(--ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F0E17' stroke-width='4'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center/16px no-repeat}
+/* versioner: det som är klart är nedtonat */
+.card.old{background:none;color:#8C8884}
+.old .tag{border-color:var(--line)}
+.old .todo li{font-weight:500}
+.todo.done li::before{border-color:#C9C5BE;background:#C9C5BE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2EFE9' stroke-width='4'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center/16px no-repeat}
 /* sidans slut */
 main{padding-bottom:56px}
 #biljett{min-height:0;padding-bottom:0}
 @media(max-width:1000px){.pdt{height:auto;min-height:100%}}
-@media(max-width:860px){main{padding-bottom:20px}.tile[style]:not(.big):not(.wide) .cap{margin:8px;padding:7px 10px}.tile[style]:not(.big):not(.wide) .cap b{font-size:16px}.tile[style]:not(.big):not(.wide) .cap span{display:none}.pline{white-space:normal;font-size:15px;line-height:1.3;min-height:2.6em;align-items:flex-start}.pline::before{margin-top:5px}.pdt{padding:12px 14px}.prole{font-size:14px}.ck{border-width:2px}}
+@media(max-width:860px){main{padding-bottom:20px}.tile[style]:not(.big):not(.wide) .cap{margin:8px;padding:7px 10px}.tile[style]:not(.big):not(.wide) .cap b{font-size:16px}.tile[style]:not(.big):not(.wide) .cap span{display:none}.pline{white-space:normal;font-size:15px;line-height:1.3;min-height:2.6em;align-items:flex-start}.pline::before{margin-top:5px}.pdt{padding:12px 14px}.prole{font-size:14px}}
 </style>
 </head>
 <body>
@@ -369,31 +368,31 @@ main{padding-bottom:56px}
     <div class="sec-h"><div><h2>Uppdateringar</h2></div></div>
     <div class="g2">
       <div class="card">
-        <div class="ver"><b>0.4 <em>Pågår</em></b><i class="ck" aria-hidden="true"></i></div>
+        <div class="ver"><b>0.4</b><span class="tag go">Pågår</span></div>
         <ul class="todo">
           <li>Mer detaljerade NPC:er.</li>
           <li>Fler interaktiva föremål.</li>
           <li>Samtal som känns mer mänskliga.</li>
         </ul>
       </div>
-      <div class="card">
-        <div class="ver"><b>0.3 <em>Klar</em></b><i class="ck on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></i></div>
+      <div class="card old">
+        <div class="ver"><b>0.3</b><span class="tag">Klar</span></div>
         <ul class="todo done">
           <li>Du kan nu föra samtal med NPC:er.</li>
           <li>Större karta med fler områden.</li>
           <li>Sparfunktion för spelaren.</li>
         </ul>
       </div>
-      <div class="card">
-        <div class="ver"><b>0.2 <em>Klar</em></b><i class="ck on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></i></div>
+      <div class="card old">
+        <div class="ver"><b>0.2</b><span class="tag">Klar</span></div>
         <ul class="todo done">
           <li>Animerade NPC:er.</li>
           <li>Musik och ljudeffekter.</li>
           <li>Laddningsskärm.</li>
         </ul>
       </div>
-      <div class="card">
-        <div class="ver"><b>0.1 <em>Klar</em></b><i class="ck on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></i></div>
+      <div class="card old">
+        <div class="ver"><b>0.1</b><span class="tag">Klar</span></div>
         <ul class="todo done">
           <li>Första världen skapad.</li>
           <li>Handkontrollerna bytta mot handrörelser.</li>
