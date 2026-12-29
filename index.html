@@ -100,7 +100,7 @@ h1 .sl{display:inline-block;height:0.7275em;width:0.4316em;margin:0 -0.1074em 0 
 .row:not(.h) .a::before{content:'';width:10px;height:10px;background:var(--ember);flex:none}
 
 /* updates */
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 .ver{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
 .ver b{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1}
 .tag{font-size:12px;font-weight:800;padding:6px 10px;border:1px solid var(--line)}
@@ -229,19 +229,18 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
     <a href="#oversikt" class="on">Översikt</a>
     <a href="#varlden">Världen</a>
     <a href="#karaktarer">Karaktärer</a>
-    <a href="#prata">Prata</a>
     <a href="#iden">Idén</a>
     <a href="#uppdateringar">Uppdateringar</a>
     <a href="#biljett">Biljett</a>
   </nav>
-  <div class="foot"><b>Helsingborg</b><span class="s">Version 0.2</span></div>
+  <div class="foot"><b>Helsingborg</b><span class="s">Version 0.4</span></div>
 </aside>
 
 <main>
   <section id="oversikt">
     <div class="top">
       <h1 aria-label="Upplev Ambedo">Upplev<span class="sl" aria-hidden="true"></span><wbr>Ambedo</h1>
-      <span class="pill"><i></i>Version 0.2 pågår</span>
+      <span class="pill"><i></i>Version 0.4 pågår</span>
     </div>
     <div class="shot" style="background-image:url(bg.jpg)" role="img" aria-label="Brunnhamn i skymningen, korsvirkeshus längs en blöt gata"></div>
   </section>
@@ -341,18 +340,6 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
     </div>
   </section>
 
-  <section id="prata" class="screen">
-    <div class="sec-h"><h2>Prata</h2><p class="hook">Inget manus. Säg vad du vill.</p></div>
-    <div class="talk2">
-      <div class="who2"><span class="face"><img src="faces/Birger.jpg" alt="Birger, krögaren"></span><div class="pdt"><b class="pname">Birger</b><span class="prole">Krögare</span></div></div>
-      <div class="conv" aria-label="Exempel på samtal med Birger">
-        <p class="b2 me">Jag har inga pengar.</p>
-        <p class="b2 him">Då diskar du.</p>
-        <p class="fine">Ja, det är AI. Du märker bara att han lyssnar.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="iden" class="screen">
     <div class="sec-h"><div><h2>Idén</h2></div></div>
     <div class="card cmp" role="table" aria-label="Vanlig VR jämfört med Ambedo">
@@ -369,13 +356,27 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
     <div class="sec-h"><div><h2>Uppdateringar</h2></div></div>
     <div class="g2">
       <div class="card">
-        <div class="ver"><b>0.2</b><span class="tag go">Pågår</span></div>
+        <div class="ver"><b>0.4</b><span class="tag go">Pågår</span></div>
         <ul class="todo">
-          <li>Exakta mått som matchar det riktiga rummet.</li>
-          <li>Precisa handrörelser och grepp.</li>
-          <li>Ljudeffekter på interaktiva föremål.</li>
+          <li>Mer detaljerade NPC:er.</li>
+          <li>Fler interaktiva föremål.</li>
+          <li>Samtal som känns mer mänskliga.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ver"><b>0.3</b><span class="tag">Klar</span></div>
+        <ul class="todo done">
+          <li>Du kan nu föra samtal med NPC:er.</li>
+          <li>Större karta med fler områden.</li>
+          <li>Sparfunktion för spelaren.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ver"><b>0.2</b><span class="tag">Klar</span></div>
+        <ul class="todo done">
+          <li>Animerade NPC:er.</li>
+          <li>Musik och ljudeffekter.</li>
           <li>Laddningsskärm.</li>
-          <li>Enkel startmeny för att spela.</li>
         </ul>
       </div>
       <div class="card">
@@ -383,7 +384,7 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
         <ul class="todo done">
           <li>Första världen skapad.</li>
           <li>Handkontrollerna bytta mot handrörelser.</li>
-          <li>Manuell kalibrering: lägg headsetet på en fast plats i rummet innan start.</li>
+          <li>Plocka upp föremål med bara handrörelser.</li>
         </ul>
       </div>
     </div>
