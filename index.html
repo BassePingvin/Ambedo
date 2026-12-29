@@ -30,7 +30,7 @@ nav a.on::before{content:'';width:10px;height:10px;background:var(--ember);flex:
 .foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
 .foot b{font-size:13px;font-weight:700;text-transform:uppercase}
 
-main{margin-left:248px;padding:56px 80px 96px;max-width:1440px}
+main{margin-left:248px;padding:56px 80px 96px}
 section{scroll-margin-top:32px}
 section+section{margin-top:96px}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -112,7 +112,7 @@ h1 .sl{display:inline-block;height:0.7275em;width:0.4316em;margin:0 -0.1074em 0 
 .todo.done li::before{background:var(--ember);border-color:var(--ember)}
 
 /* ticket */
-.stage{background:linear-gradient(rgba(10,10,10,.05),rgba(10,10,10,.3)),url(castle.jpg) center/cover;border:1px solid var(--line);padding:clamp(40px,8vw,120px) clamp(16px,4vw,48px);display:grid;place-items:center}
+.stage{background:linear-gradient(rgba(10,10,10,.05),rgba(10,10,10,.3)),url(biljett.jpg) center/cover;border:1px solid var(--line);padding:clamp(40px,8vw,120px) clamp(16px,4vw,48px);display:grid;place-items:center}
 .ticket{width:min(760px,100%);aspect-ratio:2/1;background:var(--paper);color:var(--ink);display:flex;overflow:hidden}
 .ticket .meta{display:block;font-size:clamp(10px,1.4vw,12px);font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .ticket b{display:block;white-space:nowrap;font-weight:900;font-size:clamp(17px,2.8vw,28px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
@@ -153,7 +153,7 @@ h1 .sl{display:inline-block;height:0.7275em;width:0.4316em;margin:0 -0.1074em 0 
 .screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
 section+section{margin-top:0}
 #oversikt{min-height:calc(100vh - 56px)}
-#oversikt .shot{flex:1;aspect-ratio:auto;min-height:420px}
+#oversikt .shot{flex:none;width:100%;aspect-ratio:16/9}
 #oversikt{display:flex;flex-direction:column}
 .sec-h{align-items:baseline}
 h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.95}
@@ -186,7 +186,6 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 @media(max-width:1000px){.cast{grid-template-columns:1fr}.feat{display:grid}.pd{display:grid;grid-template-columns:200px minmax(0,1fr)}.pdt{border-top:1px solid var(--line);border-left:0}.talk{grid-template-columns:1fr}.talk .after{grid-column:1}}
 @media(max-width:860px){
  .screen{min-height:0;padding:28px 0}
- #oversikt .shot{min-height:0;aspect-ratio:4/3;flex:none}
  .map{grid-template-columns:1fr 1fr;grid-template-rows:none;max-height:none;min-height:0}
  .tile{aspect-ratio:1}
  .tile.big{grid-row:auto;grid-column:1/3;aspect-ratio:4/3}
@@ -242,14 +241,14 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
       <h1 aria-label="Upplev Ambedo">Upplev<span class="sl" aria-hidden="true"></span><wbr>Ambedo</h1>
       <span class="pill"><i></i>Version 0.4 pågår</span>
     </div>
-    <div class="shot" style="background-image:url(bg.jpg)" role="img" aria-label="Brunnhamn i skymningen, korsvirkeshus längs en blöt gata"></div>
+    <div class="shot" style="background-image:url(hero.jpg)" role="img" aria-label="Brunnhamn i kvällssol, Ingemund vid sitt stånd, vimplar över gatan och berget i bakgrunden"></div>
   </section>
 
   <section id="varlden" class="screen">
     <div class="sec-h"><h2>Världen</h2><p class="hook">Ett ljus blinkar på Klockberget. Ingen tror Holmger.</p></div>
     <div class="map">
-      <div class="tile big" style="background-image:url(bg.jpg)"><div class="cap"><b>Brunnhamn</b><span>Staden</span></div></div>
-      <div class="tile wide" style="background-image:url(pub2.jpg)"><div class="cap"><b>Birgers krog</b><span>Där allt börjar</span></div></div>
+      <div class="tile big" style="background-image:url(brunnhamn.jpg)"><div class="cap"><b>Brunnhamn</b><span>Staden</span></div></div>
+      <div class="tile wide" style="background-image:url(krogen.jpg)"><div class="cap"><b>Birgers krog</b><span>Där allt börjar</span></div></div>
       <div class="tile ink"><div class="cap"><b>Torget</b><span>Äpplen, bröd och skvaller</span></div></div>
       <div class="tile ember"><div class="cap"><b>Klockberget</b><span>Där ljuset blinkar</span></div></div>
     </div>
