@@ -112,7 +112,7 @@ h1 .sl{display:inline-block;height:0.7275em;width:0.4316em;margin:0 -0.1074em 0 
 .todo.done li::before{background:var(--ember);border-color:var(--ember)}
 
 /* ticket */
-.stage{background:linear-gradient(rgba(10,10,10,.05),rgba(10,10,10,.3)),url(biljett.jpg) center/cover;border:1px solid var(--line);padding:clamp(40px,8vw,120px) clamp(16px,4vw,48px);display:grid;place-items:center}
+.stage{background:linear-gradient(rgba(10,10,10,.05),rgba(10,10,10,.3)),url(kvall.jpg) center/cover;border:1px solid var(--line);padding:clamp(40px,8vw,120px) clamp(16px,4vw,48px);display:grid;place-items:center}
 .ticket{width:min(760px,100%);aspect-ratio:2/1;background:var(--paper);color:var(--ink);display:flex;overflow:hidden}
 .ticket .meta{display:block;font-size:clamp(10px,1.4vw,12px);font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .ticket b{display:block;white-space:nowrap;font-weight:900;font-size:clamp(17px,2.8vw,28px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
@@ -219,6 +219,20 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
 .b2.him{align-self:flex-start;background:var(--ember);border-radius:.5em .5em .5em .12em}
 .fine{margin-top:auto;font-size:14px;color:var(--mute)}
 @media(max-width:1000px){.talk2{grid-template-columns:1fr}.who2{display:grid;grid-template-columns:120px minmax(0,1fr)}.who2 .pdt{border-top:1px solid var(--line);border-left:0}.fine{margin-top:8px}}
+/* karaktärskortet har alltid samma storlek */
+.pline{white-space:nowrap}
+.pdt{height:150px;justify-content:center}
+/* versioner */
+.ver b em{font-style:normal;color:var(--mute)}
+.ck{width:clamp(36px,3.2vw,52px);aspect-ratio:1;border:3px solid var(--ink);flex:none;display:grid;place-items:center}
+.ck.on{background:var(--ember);border-color:var(--ember)}
+.ck svg{width:78%;fill:none;stroke:var(--ink);stroke-width:3.4}
+.todo.done li::before{background:var(--ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F0E17' stroke-width='4'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E") center/16px no-repeat}
+/* sidans slut */
+main{padding-bottom:56px}
+#biljett{min-height:0;padding-bottom:0}
+@media(max-width:1000px){.pdt{height:auto;min-height:100%}}
+@media(max-width:860px){main{padding-bottom:20px}.tile[style]:not(.big):not(.wide) .cap{margin:8px;padding:7px 10px}.tile[style]:not(.big):not(.wide) .cap b{font-size:16px}.tile[style]:not(.big):not(.wide) .cap span{display:none}.pline{white-space:normal;font-size:15px;line-height:1.3;min-height:2.6em;align-items:flex-start}.pline::before{margin-top:5px}.pdt{padding:12px 14px}.prole{font-size:14px}.ck{border-width:2px}}
 </style>
 </head>
 <body>
@@ -241,100 +255,100 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
       <h1 aria-label="Upplev Ambedo">Upplev<span class="sl" aria-hidden="true"></span><wbr>Ambedo</h1>
       <span class="pill"><i></i>Version 0.4 pågår</span>
     </div>
-    <div class="shot" style="background-image:url(hero.jpg)" role="img" aria-label="Brunnhamn i kvällssol, Ingemund vid sitt stånd, vimplar över gatan och berget i bakgrunden"></div>
+    <div class="shot" style="background-image:url(framsida.jpg)" role="img" aria-label="Brunnhamn i kvällssol, Ingemund vid sitt stånd, vimplar över gatan och berget i bakgrunden"></div>
   </section>
 
   <section id="varlden" class="screen">
-    <div class="sec-h"><h2>Världen</h2><p class="hook">Ett ljus blinkar på Klockberget. Ingen tror Holmger.</p></div>
+    <div class="sec-h"><h2>Världen</h2></div>
     <div class="map">
-      <div class="tile big" style="background-image:url(brunnhamn.jpg)"><div class="cap"><b>Brunnhamn</b><span>Staden</span></div></div>
-      <div class="tile wide" style="background-image:url(krogen.jpg)"><div class="cap"><b>Birgers krog</b><span>Där allt börjar</span></div></div>
-      <div class="tile ink"><div class="cap"><b>Torget</b><span>Äpplen, bröd och skvaller</span></div></div>
-      <div class="tile ember"><div class="cap"><b>Klockberget</b><span>Där ljuset blinkar</span></div></div>
+      <div class="tile big" style="background-image:url(stad.jpg)"><div class="cap"><b>Brunnhamn</b><span>Staden</span></div></div>
+      <div class="tile wide" style="background-image:url(krog.jpg)"><div class="cap"><b>Birgers krog</b><span>Där allt börjar</span></div></div>
+      <div class="tile" style="background-image:url(torget.jpg)"><div class="cap"><b>Torget</b><span>Äpplen, bröd och skvaller</span></div></div>
+      <div class="tile" style="background-image:url(klockberget.jpg)"><div class="cap"><b>Klockberget</b><span>Där ljuset blinkar</span></div></div>
     </div>
   </section>
 
   <section id="karaktarer" class="screen">
-    <div class="sec-h"><h2>Karaktärer</h2><p class="hook">15 personer. Alla svarar när du pratar.</p></div>
+    <div class="sec-h"><h2>Karaktärer</h2></div>
     <div class="cast">
       <div class="feat">
 <article class="pd" data-p="0">
-  <span class="face"><img src="faces/Birger.jpg" alt="Birger"></span>
+  <span class="face"><img src="folk/Birger.jpg" alt="Birger"></span>
   <div class="pdt"><b class="pname">Birger</b><span class="prole">Krögare</span><span class="pline">Ser hela rummet och dörren.</span></div>
 </article>
 <article class="pd" data-p="1" hidden>
-  <span class="face"><img src="faces/Holmger.jpg" alt="Holmger"></span>
+  <span class="face"><img src="folk/Holmger.jpg" alt="Holmger"></span>
   <div class="pdt"><b class="pname">Holmger</b><span class="prole">Före detta vårdkasvakt</span><span class="pline">Har sett ljuset på Klockberget.</span></div>
 </article>
 <article class="pd" data-p="2" hidden>
-  <span class="face"><img src="faces/Ingemund.jpg" alt="Ingemund"></span>
+  <span class="face"><img src="folk/Ingemund.jpg" alt="Ingemund"></span>
   <div class="pdt"><b class="pname">Ingemund</b><span class="prole">Säljer äpplen och bröd</span><span class="pline">Kan allas skvaller.</span></div>
 </article>
 <article class="pd" data-p="3" hidden>
-  <span class="face"><img src="faces/Tyrgils.jpg" alt="Tyrgils"></span>
+  <span class="face"><img src="folk/Tyrgils.jpg" alt="Tyrgils"></span>
   <div class="pdt"><b class="pname">Tyrgils</b><span class="prole">Gammal skomakare</span><span class="pline">Hör bara det han vill höra.</span></div>
 </article>
 <article class="pd" data-p="4" hidden>
-  <span class="face"><img src="faces/Algot.jpg" alt="Algot"></span>
-  <div class="pdt"><b class="pname">Algot</b><span class="prole">Holmgers vän</span></div>
+  <span class="face"><img src="folk/Algot.jpg" alt="Algot"></span>
+  <div class="pdt"><b class="pname">Algot</b><span class="prole">Holmgers vän</span><span class="pline">Klagar på allt och trivs med det.</span></div>
 </article>
 <article class="pd" data-p="5" hidden>
-  <span class="face"><img src="faces/Torkel.jpg" alt="Torkel"></span>
-  <div class="pdt"><b class="pname">Torkel</b><span class="prole">På torget</span></div>
+  <span class="face"><img src="folk/Torkel.jpg" alt="Torkel"></span>
+  <div class="pdt"><b class="pname">Torkel</b><span class="prole">På torget</span><span class="pline">Har alltid en åsikt till.</span></div>
 </article>
 <article class="pd" data-p="6" hidden>
-  <span class="face"><img src="faces/Eskil.jpg" alt="Eskil"></span>
-  <div class="pdt"><b class="pname">Eskil</b><span class="prole">På torget</span></div>
+  <span class="face"><img src="folk/Eskil.jpg" alt="Eskil"></span>
+  <div class="pdt"><b class="pname">Eskil</b><span class="prole">På torget</span><span class="pline">Flätar skägget varje morgon.</span></div>
 </article>
 <article class="pd" data-p="7" hidden>
-  <span class="face"><img src="faces/Hemming.jpg" alt="Hemming"></span>
-  <div class="pdt"><b class="pname">Hemming</b><span class="prole">På torget</span></div>
+  <span class="face"><img src="folk/Hemming.jpg" alt="Hemming"></span>
+  <div class="pdt"><b class="pname">Hemming</b><span class="prole">På torget</span><span class="pline">Ser allt från sin bänk.</span></div>
 </article>
 <article class="pd" data-p="8" hidden>
-  <span class="face"><img src="faces/Botvid.jpg" alt="Botvid"></span>
-  <div class="pdt"><b class="pname">Botvid</b><span class="prole">Nere på gatan</span></div>
+  <span class="face"><img src="folk/Botvid.jpg" alt="Botvid"></span>
+  <div class="pdt"><b class="pname">Botvid</b><span class="prole">Nere på gatan</span><span class="pline">Skrattar med hela magen.</span></div>
 </article>
 <article class="pd" data-p="9" hidden>
-  <span class="face"><img src="faces/Ragvald.jpg" alt="Ragvald"></span>
-  <div class="pdt"><b class="pname">Ragvald</b><span class="prole">Nere på gatan</span></div>
+  <span class="face"><img src="folk/Ragvald.jpg" alt="Ragvald"></span>
+  <div class="pdt"><b class="pname">Ragvald</b><span class="prole">Nere på gatan</span><span class="pline">Säger mindre än han vet.</span></div>
 </article>
 <article class="pd" data-p="10" hidden>
-  <span class="face"><img src="faces/Erland.jpg" alt="Erland"></span>
-  <div class="pdt"><b class="pname">Erland</b><span class="prole">Går på gatan</span></div>
+  <span class="face"><img src="folk/Erland.jpg" alt="Erland"></span>
+  <div class="pdt"><b class="pname">Erland</b><span class="prole">Går på gatan</span><span class="pline">Alltid på väg någonstans.</span></div>
 </article>
 <article class="pd" data-p="11" hidden>
-  <span class="face"><img src="faces/Gudmund.jpg" alt="Gudmund"></span>
-  <div class="pdt"><b class="pname">Gudmund</b><span class="prole">Går på gatan</span></div>
+  <span class="face"><img src="folk/Gudmund.jpg" alt="Gudmund"></span>
+  <div class="pdt"><b class="pname">Gudmund</b><span class="prole">Går på gatan</span><span class="pline">Går samma runda varje dag.</span></div>
 </article>
 <article class="pd" data-p="12" hidden>
-  <span class="face"><img src="faces/Kettil.jpg" alt="Kettil"></span>
-  <div class="pdt"><b class="pname">Kettil</b><span class="prole">I gränden</span></div>
+  <span class="face"><img src="folk/Kettil.jpg" alt="Kettil"></span>
+  <div class="pdt"><b class="pname">Kettil</b><span class="prole">I gränden</span><span class="pline">Hör mer än han låtsas om.</span></div>
 </article>
 <article class="pd" data-p="13" hidden>
-  <span class="face"><img src="faces/Assar.jpg" alt="Assar"></span>
-  <div class="pdt"><b class="pname">Assar</b><span class="prole">I gränden</span></div>
+  <span class="face"><img src="folk/Assar.jpg" alt="Assar"></span>
+  <div class="pdt"><b class="pname">Assar</b><span class="prole">I gränden</span><span class="pline">Vaktar sin bänk i gränden.</span></div>
 </article>
 <article class="pd" data-p="14" hidden>
-  <span class="face"><img src="faces/Sune.jpg" alt="Sune"></span>
-  <div class="pdt"><b class="pname">Sune</b><span class="prole">Vid krogväggen</span></div>
+  <span class="face"><img src="folk/Sune.jpg" alt="Sune"></span>
+  <div class="pdt"><b class="pname">Sune</b><span class="prole">Vid krogväggen</span><span class="pline">Har alltid tid att lyssna.</span></div>
 </article>
       </div>
       <div class="people">
-<button class="pc on" data-p="0" aria-pressed="true"><span class="face"><img src="faces/Birger.jpg" alt="" loading="lazy"></span><b>Birger</b></button>
-<button class="pc" data-p="1" aria-pressed="false"><span class="face"><img src="faces/Holmger.jpg" alt="" loading="lazy"></span><b>Holmger</b></button>
-<button class="pc" data-p="2" aria-pressed="false"><span class="face"><img src="faces/Ingemund.jpg" alt="" loading="lazy"></span><b>Ingemund</b></button>
-<button class="pc" data-p="3" aria-pressed="false"><span class="face"><img src="faces/Tyrgils.jpg" alt="" loading="lazy"></span><b>Tyrgils</b></button>
-<button class="pc" data-p="4" aria-pressed="false"><span class="face"><img src="faces/Algot.jpg" alt="" loading="lazy"></span><b>Algot</b></button>
-<button class="pc" data-p="5" aria-pressed="false"><span class="face"><img src="faces/Torkel.jpg" alt="" loading="lazy"></span><b>Torkel</b></button>
-<button class="pc" data-p="6" aria-pressed="false"><span class="face"><img src="faces/Eskil.jpg" alt="" loading="lazy"></span><b>Eskil</b></button>
-<button class="pc" data-p="7" aria-pressed="false"><span class="face"><img src="faces/Hemming.jpg" alt="" loading="lazy"></span><b>Hemming</b></button>
-<button class="pc" data-p="8" aria-pressed="false"><span class="face"><img src="faces/Botvid.jpg" alt="" loading="lazy"></span><b>Botvid</b></button>
-<button class="pc" data-p="9" aria-pressed="false"><span class="face"><img src="faces/Ragvald.jpg" alt="" loading="lazy"></span><b>Ragvald</b></button>
-<button class="pc" data-p="10" aria-pressed="false"><span class="face"><img src="faces/Erland.jpg" alt="" loading="lazy"></span><b>Erland</b></button>
-<button class="pc" data-p="11" aria-pressed="false"><span class="face"><img src="faces/Gudmund.jpg" alt="" loading="lazy"></span><b>Gudmund</b></button>
-<button class="pc" data-p="12" aria-pressed="false"><span class="face"><img src="faces/Kettil.jpg" alt="" loading="lazy"></span><b>Kettil</b></button>
-<button class="pc" data-p="13" aria-pressed="false"><span class="face"><img src="faces/Assar.jpg" alt="" loading="lazy"></span><b>Assar</b></button>
-<button class="pc" data-p="14" aria-pressed="false"><span class="face"><img src="faces/Sune.jpg" alt="" loading="lazy"></span><b>Sune</b></button>
+<button class="pc on" data-p="0" aria-pressed="true"><span class="face"><img src="folk/Birger.jpg" alt="" loading="lazy"></span><b>Birger</b></button>
+<button class="pc" data-p="1" aria-pressed="false"><span class="face"><img src="folk/Holmger.jpg" alt="" loading="lazy"></span><b>Holmger</b></button>
+<button class="pc" data-p="2" aria-pressed="false"><span class="face"><img src="folk/Ingemund.jpg" alt="" loading="lazy"></span><b>Ingemund</b></button>
+<button class="pc" data-p="3" aria-pressed="false"><span class="face"><img src="folk/Tyrgils.jpg" alt="" loading="lazy"></span><b>Tyrgils</b></button>
+<button class="pc" data-p="4" aria-pressed="false"><span class="face"><img src="folk/Algot.jpg" alt="" loading="lazy"></span><b>Algot</b></button>
+<button class="pc" data-p="5" aria-pressed="false"><span class="face"><img src="folk/Torkel.jpg" alt="" loading="lazy"></span><b>Torkel</b></button>
+<button class="pc" data-p="6" aria-pressed="false"><span class="face"><img src="folk/Eskil.jpg" alt="" loading="lazy"></span><b>Eskil</b></button>
+<button class="pc" data-p="7" aria-pressed="false"><span class="face"><img src="folk/Hemming.jpg" alt="" loading="lazy"></span><b>Hemming</b></button>
+<button class="pc" data-p="8" aria-pressed="false"><span class="face"><img src="folk/Botvid.jpg" alt="" loading="lazy"></span><b>Botvid</b></button>
+<button class="pc" data-p="9" aria-pressed="false"><span class="face"><img src="folk/Ragvald.jpg" alt="" loading="lazy"></span><b>Ragvald</b></button>
+<button class="pc" data-p="10" aria-pressed="false"><span class="face"><img src="folk/Erland.jpg" alt="" loading="lazy"></span><b>Erland</b></button>
+<button class="pc" data-p="11" aria-pressed="false"><span class="face"><img src="folk/Gudmund.jpg" alt="" loading="lazy"></span><b>Gudmund</b></button>
+<button class="pc" data-p="12" aria-pressed="false"><span class="face"><img src="folk/Kettil.jpg" alt="" loading="lazy"></span><b>Kettil</b></button>
+<button class="pc" data-p="13" aria-pressed="false"><span class="face"><img src="folk/Assar.jpg" alt="" loading="lazy"></span><b>Assar</b></button>
+<button class="pc" data-p="14" aria-pressed="false"><span class="face"><img src="folk/Sune.jpg" alt="" loading="lazy"></span><b>Sune</b></button>
       </div>
     </div>
   </section>
@@ -355,7 +369,7 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
     <div class="sec-h"><div><h2>Uppdateringar</h2></div></div>
     <div class="g2">
       <div class="card">
-        <div class="ver"><b>0.4</b><span class="tag go">Pågår</span></div>
+        <div class="ver"><b>0.4 <em>Pågår</em></b><i class="ck" aria-hidden="true"></i></div>
         <ul class="todo">
           <li>Mer detaljerade NPC:er.</li>
           <li>Fler interaktiva föremål.</li>
@@ -363,7 +377,7 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
         </ul>
       </div>
       <div class="card">
-        <div class="ver"><b>0.3</b><span class="tag">Klar</span></div>
+        <div class="ver"><b>0.3 <em>Klar</em></b><i class="ck on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></i></div>
         <ul class="todo done">
           <li>Du kan nu föra samtal med NPC:er.</li>
           <li>Större karta med fler områden.</li>
@@ -371,7 +385,7 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
         </ul>
       </div>
       <div class="card">
-        <div class="ver"><b>0.2</b><span class="tag">Klar</span></div>
+        <div class="ver"><b>0.2 <em>Klar</em></b><i class="ck on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></i></div>
         <ul class="todo done">
           <li>Animerade NPC:er.</li>
           <li>Musik och ljudeffekter.</li>
@@ -379,7 +393,7 @@ h2{font-size:clamp(32px,3.4vw,52px);font-weight:900;text-transform:uppercase;let
         </ul>
       </div>
       <div class="card">
-        <div class="ver"><b>0.1</b><span class="tag">December 2026</span></div>
+        <div class="ver"><b>0.1 <em>Klar</em></b><i class="ck on" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></i></div>
         <ul class="todo done">
           <li>Första världen skapad.</li>
           <li>Handkontrollerna bytta mot handrörelser.</li>
